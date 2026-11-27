@@ -1,0 +1,102 @@
+]633;E;echo "== Sistema ==";a657797d-c129-4072-b4e2-ad7d86fe4cfe]633;C== Sistema ==
+ Static hostname: servicedesk
+       Icon name: computer-vm
+         Chassis: vm 🖴
+      Machine ID: e327ca525ccc604aaa357f2d73775312
+         Boot ID: d0fa5f458a4340ab9fbb76e369c2f4ed
+  Virtualization: xen
+Operating System: Ubuntu 26.04.1 LTS
+          Kernel: Linux 7.0.0-15-generic
+    Architecture: x86-64
+ Hardware Vendor: Xen
+  Hardware Model: HVM domU
+Hardware Version: 4.17
+Firmware Version: 4.17
+   Firmware Date: Tue 2026-09-01
+    Firmware Age: 2month 3w 6d
+== CPU ==
+2
+== Memoria ==
+               total        used        free      shared  buff/cache   available
+Mem:           1,6Gi       925Mi        73Mi       3,5Mi       825Mi       709Mi
+Swap:          1,2Gi        23Mi       1,2Gi
+== Disco ==
+Filesystem                         Size  Used Avail Use% Mounted on
+tmpfs                              164M  1,2M  163M   1% /run
+/dev/mapper/ubuntu--vg-ubuntu--lv   18G  5,4G   12G  32% /
+tmpfs                              818M     0  818M   0% /dev/shm
+tmpfs                              818M     0  818M   0% /tmp
+/dev/xvda2                         1,7G  249M  1,4G  16% /boot
+none                               1,0M     0  1,0M   0% /run/credentials/getty@tty1.service
+none                               1,0M     0  1,0M   0% /run/credentials/serial-getty@hvc0.service
+none                               1,0M     0  1,0M   0% /run/credentials/systemd-journald.service
+none                               1,0M     0  1,0M   0% /run/credentials/systemd-resolved.service
+none                               1,0M     0  1,0M   0% /run/credentials/systemd-networkd.service
+tmpfs                              164M  8,0K  164M   1% /run/user/1001
+== Red ==
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host noprefixroute 
+       valid_lft forever preferred_lft forever
+2: enX0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP group default qlen 1000
+    link/ether 5a:f7:96:a2:a0:01 brd ff:ff:ff:ff:ff:ff
+    altname enx5af796a2a001
+    inet 156.35.165.18/24 brd 156.35.165.255 scope global enX0
+       valid_lft forever preferred_lft forever
+    inet6 fe80::58f7:96ff:fea2:a001/64 scope link proto kernel_ll 
+       valid_lft forever preferred_lft forever
+== Usuario de la API ==
+uid=999(servicedesk) gid=983(servicedesk) groups=983(servicedesk)
+== SSH ==
+port 22
+permitrootlogin prohibit-password
+passwordauthentication yes
+gatewayports no
+== Puertos escuchando ==
+Netid State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess                                                   
+udp   UNCONN 0      0         127.0.0.54:53         0.0.0.0:*    users:(("systemd-resolve",pid=545709,fd=19))             
+udp   UNCONN 0      0      127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=545709,fd=17))             
+udp   UNCONN 0      0          127.0.0.1:323        0.0.0.0:*    users:(("chronyd",pid=545705,fd=4))                      
+udp   UNCONN 0      0              [::1]:323           [::]:*    users:(("chronyd",pid=545705,fd=5))                      
+tcp   LISTEN 0      511        127.0.0.1:44949      0.0.0.0:*    users:(("MainThread",pid=820664,fd=32))                  
+tcp   LISTEN 0      128        127.0.0.1:40551      0.0.0.0:*    users:(("code-8a14f0cc1b",pid=825215,fd=11))             
+tcp   LISTEN 0      511        127.0.0.1:33165      0.0.0.0:*    users:(("MainThread",pid=820664,fd=31))                  
+tcp   LISTEN 0      128        127.0.0.1:39223      0.0.0.0:*    users:(("code-8a14f0cc1b",pid=824726,fd=10))             
+tcp   LISTEN 0      128        127.0.0.1:32923      0.0.0.0:*    users:(("code-8a14f0cc1b",pid=824881,fd=9))              
+tcp   LISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=545709,fd=18))             
+tcp   LISTEN 0      4096         0.0.0.0:22         0.0.0.0:*    users:(("sshd",pid=786004,fd=3),("systemd",pid=1,fd=267))
+tcp   LISTEN 0      4096      127.0.0.54:53         0.0.0.0:*    users:(("systemd-resolve",pid=545709,fd=20))             
+tcp   LISTEN 0      4096            [::]:22            [::]:*    users:(("sshd",pid=786004,fd=4),("systemd",pid=1,fd=268))
+== Firewall ==
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), disabled (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW IN    Anywhere                  
+80/tcp                     ALLOW IN    Anywhere                  
+443/tcp                    ALLOW IN    Anywhere                  
+22/tcp (v6)                ALLOW IN    Anywhere (v6)             
+80/tcp (v6)                ALLOW IN    Anywhere (v6)             
+443/tcp (v6)               ALLOW IN    Anywhere (v6)             
+
+]633;E;ping -c 3 8.8.8.8;a657797d-c129-4072-b4e2-ad7d86fe4cfe]633;CPING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
+64 bytes from 8.8.8.8: icmp_seq=1 ttl=115 time=8.15 ms
+64 bytes from 8.8.8.8: icmp_seq=2 ttl=115 time=8.17 ms
+64 bytes from 8.8.8.8: icmp_seq=3 ttl=115 time=8.17 ms
+
+--- 8.8.8.8 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2004ms
+rtt min/avg/max/mdev = 8.152/8.164/8.172/0.008 ms
+PING google.com (74.125.133.139) 56(84) bytes of data.
+64 bytes from wo-in-f139.1e100.net (74.125.133.139): icmp_seq=1 ttl=104 time=26.4 ms
+64 bytes from wo-in-f139.1e100.net (74.125.133.139): icmp_seq=2 ttl=104 time=26.3 ms
+64 bytes from wo-in-f139.1e100.net (74.125.133.139): icmp_seq=3 ttl=104 time=26.3 ms
+
+--- google.com ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 26.304/26.339/26.374/0.028 ms
