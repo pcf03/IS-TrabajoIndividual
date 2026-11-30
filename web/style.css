@@ -1,0 +1,44 @@
+/* Paleta: rosa y azul clarito */
+body { font-family: Arial, sans-serif; margin: 0; background: #eef7fc; color: #33293d; }
+
+/* Cabecera con degradado de rosa a azul clarito */
+header { background: linear-gradient(120deg, #f7b6d2, #b9e0f5); color: #3b2147; padding: 1.2rem 2rem; }
+header h1 { margin: 0; }
+header p { margin: 0.2rem 0 0; opacity: 0.8; }
+
+main { max-width: 900px; margin: 1.5rem auto; padding: 0 1rem; }
+
+/* Cada bloque es una tarjeta blanca con una línea rosa arriba */
+section { background: white; border-radius: 12px; border-top: 4px solid #f08cb6;
+          padding: 1rem 1.5rem; margin-bottom: 1.5rem;
+          box-shadow: 0 2px 8px rgba(120, 180, 220, 0.25); }
+h2 { margin-top: 0; color: #b0306a; }
+h3 { color: #2b6a94; }
+
+/* Tabla */
+table { width: 100%; border-collapse: collapse; margin-top: 0.8rem; }
+th { background: #e3f2fb; color: #2b4a63; }
+th, td { text-align: left; padding: 0.6rem 0.5rem; border-bottom: 1px solid #e6eef4; }
+tbody tr:hover td { background: #fff0f6; }   /* la fila se ilumina en rosa al pasar el ratón */
+
+/* Formularios */
+form label { display: block; margin-bottom: 0.7rem; }
+input, textarea, select { display: block; width: 100%; padding: 0.45rem; margin-top: 0.2rem;
+                          box-sizing: border-box; font-family: inherit;
+                          border: 1px solid #b9d9ec; border-radius: 6px; background: #fbfdff; }
+input:focus, textarea:focus, select:focus { outline: none; border-color: #e0679a;
+                                            box-shadow: 0 0 0 3px rgba(240, 140, 182, 0.3); }
+label select#filtro { display: inline-block; width: auto; }
+
+/* Botones rosa */
+button { background: #c2336f; color: white; border: none; border-radius: 6px;
+         padding: 0.5rem 1rem; cursor: pointer; }
+button:hover { background: #a82a5e; }
+
+/* Avisos: azul si va bien, rosa si hay error */
+[hidden] { display: none !important; }
+.mensaje { max-width: 900px; margin: 1rem auto 0; padding: 0.7rem 1rem; border-radius: 8px; }
+.mensaje.ok { background: #d9f0fb; color: #1d4e6b; }
+.mensaje.error { background: #fde0ec; color: #8a1c4a; }
+
+#comentarios li { margin-bottom: 0.4rem; }

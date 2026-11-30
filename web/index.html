@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ServiceDesk</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>ServiceDesk</h1>
+    <p>Gestión de incidencias</p>
+  </header>
+
+  <!-- Aquí se muestran los avisos (todo ha ido bien o ha habido un error) -->
+  <p id="mensaje" class="mensaje" hidden></p>
+
+  <main>
+    <!-- Lista de incidencias -->
+    <section>
+      <h2>Incidencias</h2>
+      <label>Filtrar por estado:
+        <select id="filtro">
+          <option value="">Todos</option>
+          <option value="abierta">abierta</option>
+          <option value="en curso">en curso</option>
+          <option value="cerrada">cerrada</option>
+        </select>
+      </label>
+      <table>
+        <thead>
+          <tr><th>ID</th><th>Título</th><th>Prioridad</th><th>Estado</th><th></th></tr>
+        </thead>
+        <tbody id="tabla"></tbody>
+      </table>
+    </section>
+
+    <!-- Formulario para crear una incidencia -->
+    <section>
+      <h2>Nueva incidencia</h2>
+      <form id="form-incidencia">
+        <label>Título <input id="titulo" required maxlength="200"></label>
+        <label>Descripción <textarea id="descripcion" rows="3"></textarea></label>
+        <label>Prioridad
+          <select id="prioridad">
+            <option value="baja">baja</option>
+            <option value="media" selected>media</option>
+            <option value="alta">alta</option>
+          </select>
+        </label>
+        <button type="submit">Crear incidencia</button>
+      </form>
+    </section>
+
+    <!-- Detalle de la incidencia elegida (oculto hasta que se pulsa "Ver") -->
+    <section id="detalle" hidden>
+      <h2>Incidencia <span id="det-id"></span></h2>
+      <h3 id="det-titulo"></h3>
+      <p id="det-descripcion"></p>
+      <p>Prioridad: <strong id="det-prioridad"></strong> · Creada: <span id="det-creada"></span></p>
+
+      <label>Estado
+        <select id="det-estado">
+          <option value="abierta">abierta</option>
+          <option value="en curso">en curso</option>
+          <option value="cerrada">cerrada</option>
+        </select>
+      </label>
+      <button id="btn-estado" type="button">Guardar estado</button>
+
+      <h3>Comentarios</h3>
+      <ul id="comentarios"></ul>
+      <form id="form-comentario">
+        <label>Usuario <select id="sel-usuario" required></select></label>
+        <label>Comentario <textarea id="texto-comentario" rows="2" required></textarea></label>
+        <button type="submit">Añadir comentario</button>
+      </form>
+    </section>
+
+    <!-- Usuarios: hace falta al menos uno para poder comentar -->
+    <section>
+      <h2>Nuevo usuario</h2>
+      <form id="form-usuario">
+        <label>Nombre <input id="nombre-usuario" required maxlength="100"></label>
+        <label>Email <input id="email-usuario" type="email" required maxlength="150"></label>
+        <button type="submit">Crear usuario</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
