@@ -1,0 +1,23 @@
+[Unit]
+Description=ServiceDesk API (Flask con gunicorn)
+# Arranca después de la red y de PostgreSQL, que es de lo que depende la API
+After=network.target postgresql.service
+Requires=postgresql.service
+
+[Service]
+# Usuario con el que se ejecuta
+User=servicedesk
+Group=servicedesk
+# Carpeta de trabajo
+WorkingDirectory=/opt/servicedesk/api
+# Variables de entorno (DATABASE_URI)
+EnvironmentFile=/etc/servicedesk/servicedesk.env
+# gunicorn con 2 procesos, solo en local; "wsgi:app" es el app de wsgi.py
+ExecStart=/opt/servicedesk/venv/bin/gunicorn --workers 2 --bind 127.0.0.1:8000 wsgi:app
+# Si falla, se reinicia solo tras 5 segundos
+Restart=on-failure
+RestartSec=5
+
+[Install]
+# Arranca al iniciar la máquina
+WantedBy=multi-user.target
