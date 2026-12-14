@@ -21,9 +21,6 @@ class Incident(db.Model):
     # onupdate: cada vez que se modifica la incidencia, la fecha se actualiza sola
     updated_at = db.Column(db.DateTime, nullable=False, server_default=db.func.now(), onupdate=db.func.now())
 
-    # Relación con los comentarios; passive_deletes deja que la BD haga el ON DELETE CASCADE
-    comments = db.relationship("Comment", backref="incident", cascade="all, delete-orphan", passive_deletes=True)
-
     def to_dict(self):
         return {
             "id": self.id,

@@ -1,5 +1,4 @@
 from flask import jsonify, request, abort
-from sqlalchemy.exc import IntegrityError
 from werkzeug.exceptions import HTTPException
 from . import api
 from .. import db
@@ -333,11 +332,10 @@ def crear_usuario():
     datos = leer_json()
     if not datos.get("name") or not datos.get("email"):
         abort(400, "Los campos 'name' y 'email' son obligatorios")
+        # Igual que en clase: primero miro si ya hay alguien con ese email
+    if User.query.filter_by(email=datos["email"]).first():
+        abort(409, "Ya existe un usuario con ese email")   # 409 = conflicto
     usuario = User(name=datos["name"], email=datos["email"])
     db.session.add(usuario)
-    try:
-        db.session.commit()
-    except IntegrityError:                         # el email ya existe (es único)
-        db.session.rollback()
-        abort(409, "Ya existe un usuario con ese email")   # 409 = conflicto
+    db.session.commit()
     return jsonify(usuario.to_dict()), 201
