@@ -1,0 +1,18 @@
+route:
+  # Todas las alertas van al mismo receptor
+  receiver: webhook-local
+  # Agrupo las alertas con el mismo nombre en un solo aviso
+  group_by: ['alertname']
+  # Espera inicial antes del primer aviso (para agrupar alertas que saltan a la vez)
+  group_wait: 10s
+  # Cada cuánto manda novedades de un grupo que ya avisó
+  group_interval: 1m
+  # Cada cuánto repite el aviso si la alerta sigue activa
+  repeat_interval: 1h
+receivers:
+  - name: webhook-local
+    webhook_configs:
+      # Dirección del receptor, que montamos en el paso 3
+      - url: 'http://127.0.0.1:5001/'
+        # También avisa cuando la alerta se resuelve
+        send_resolved: true

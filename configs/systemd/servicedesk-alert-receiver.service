@@ -1,0 +1,12 @@
+[Unit]
+Description=Receptor de avisos de Alertmanager (ServiceDesk)
+After=network.target
+
+[Service]
+# Usuario temporal sin privilegios que crea systemd solo para este servicio
+DynamicUser=yes
+ExecStart=/usr/bin/python3 /usr/local/bin/servicedesk-alert-receiver
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
