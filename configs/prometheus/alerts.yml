@@ -1,0 +1,72 @@
+groups:
+  - name: servicedesk
+    rules:
+      # API no disponible: Prometheus no consigue leer /metrics de la API
+      - alert: ServiceDeskAPIDown
+        expr: up{job="servicedesk"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "API de ServiceDesk no disponible"
+          description: "Prometheus no consigue leer la API desde hace más de 1 minuto."
+
+      # Base de datos caída: la API no consigue hacer el SELECT 1 en PostgreSQL
+      - alert: ServiceDeskDatabaseDown
+        expr: servicedesk_database_up == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Base de datos de ServiceDesk no disponible"
+          description: "La API lleva más de 1 minuto sin poder conectar con PostgreSQL."
+
+      # CPU excesiva: más del 90 % de uso medio durante 5 minutos
+      - alert: HostHighCPU
+        expr: 100 - avg(rate(node_cpu_seconds_total{mode="idle"}[1m])) * 100 > 90
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "CPU alta en la máquina"
+          description: 'CPU al {{ $value | printf "%.1f" }} % durante más de 5 minutos (umbral: 90 %).'
+
+      # RAM alta: más del 90 % usada durante 5 minutos
+      - alert: HostHighMemory
+        expr: 100 * (1 - node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes) > 90
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Memoria RAM alta en la máquina"
+          description: 'RAM usada al {{ $value | printf "%.1f" }} % durante más de 5 minutos (umbral: 90 %).'
+
+      # Disco próximo a llenarse: más del 85 % usado durante 10 minutos
+      - alert: HostDiskAlmostFull
+        expr: 100 * (1 - node_filesystem_avail_bytes{mountpoint="/"} / node_filesystem_size_bytes{mountpoint="/"}) > 85
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Disco casi lleno"
+          description: 'Disco usado al {{ $value | printf "%.1f" }} % durante más de 10 minutos (umbral: 85 %).'
+
+      # Tasa elevada de errores: más del 5 % de errores HTTP, y solo si hay un mínimo de tráfico
+      - alert: ServiceDeskHighErrorRate
+        expr: sum(rate(servicedesk_http_errors_total[5m])) / sum(rate(servicedesk_http_requests_total[5m])) > 0.05 and sum(rate(servicedesk_http_requests_total[5m])) > 0.05
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Tasa elevada de errores HTTP"
+          description: "Más del 5 % de las peticiones a la API terminan en error desde hace más de 5 minutos."
+
+      # Latencia alta: el 95 % de las peticiones tarda más de 1 segundo
+      - alert: ServiceDeskHighLatency
+        expr: histogram_quantile(0.95, sum by (le) (rate(servicedesk_http_request_duration_seconds_bucket[5m]))) > 1
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Latencia alta en la API"
+          description: "El percentil 95 del tiempo de respuesta supera 1 segundo desde hace más de 5 minutos."
