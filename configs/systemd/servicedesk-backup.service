@@ -1,0 +1,7 @@
+[Unit]
+Description=Copia de seguridad de la base de datos ServiceDesk
+
+[Service]
+Type=oneshot
+User=postgres
+ExecStart=/usr/local/bin/servicedesk-backup
