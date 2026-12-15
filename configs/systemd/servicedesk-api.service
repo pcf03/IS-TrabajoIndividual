@@ -12,6 +12,9 @@ Group=servicedesk
 WorkingDirectory=/opt/servicedesk/api
 # Variables de entorno (DATABASE_URI)
 EnvironmentFile=/etc/servicedesk/servicedesk.env
+# Carpeta temporal donde los procesos de gunicorn guardan sus contadores de métricas (systemd la crea y la limpia solo)
+RuntimeDirectory=servicedesk-metrics
+Environment=PROMETHEUS_MULTIPROC_DIR=/run/servicedesk-metrics
 # gunicorn con 2 procesos, solo en local; "wsgi:app" es el app de wsgi.py
 ExecStart=/opt/servicedesk/venv/bin/gunicorn --workers 2 --bind 127.0.0.1:8000 wsgi:app
 # Si falla, se reinicia solo tras 5 segundos
