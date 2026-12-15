@@ -78,4 +78,8 @@ def create_app():
     from .metrics import metrics as metrics_blueprint
     app.register_blueprint(metrics_blueprint)
 
+    # Registro el blueprint de health check (/health), también en la raíz
+    from .health import health as health_blueprint
+    app.register_blueprint(health_blueprint)
+
     return app

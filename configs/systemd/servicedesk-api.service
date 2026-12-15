@@ -2,7 +2,7 @@
 Description=ServiceDesk API (Flask con gunicorn)
 # Arranca después de la red y de PostgreSQL, que es de lo que depende la API
 After=network.target postgresql.service
-Requires=postgresql.service
+Wants=postgresql.service
 
 [Service]
 # Usuario con el que se ejecuta

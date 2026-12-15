@@ -8,3 +8,5 @@ class Config:
     SQLALCHEMY_DATABASE_URI = os.getenv("DATABASE_URI")
     # Desactiva un aviso innecesario de SQLAlchemy
     SQLALCHEMY_TRACK_MODIFICATIONS = False
+    # Antes de usar una conexión del pool comprueba que sigue viva; si PostgreSQL se reinició, abre otra
+    SQLALCHEMY_ENGINE_OPTIONS = {"pool_pre_ping": True}
