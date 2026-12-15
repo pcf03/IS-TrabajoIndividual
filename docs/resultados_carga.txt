@@ -1,0 +1,52 @@
+=== Concurrencia 5: 3000 peticiones ===
+22:05:13
+Concurrency Level:      5
+Time taken for tests:   4.975 seconds
+Complete requests:      3000
+Failed requests:        0
+Requests per second:    603.07 [#/sec] (mean)
+Time per request:       8.291 [ms] (mean)
+Time per request:       1.658 [ms] (mean, across all concurrent requests)
+  50%      6
+  95%     12
+  99%     19
+ 100%    901 (longest request)
+=== Concurrencia 20: 3000 peticiones ===
+22:06:18
+Concurrency Level:      20
+Time taken for tests:   3.705 seconds
+Complete requests:      3000
+Failed requests:        0
+Requests per second:    809.61 [#/sec] (mean)
+Time per request:       24.703 [ms] (mean)
+Time per request:       1.235 [ms] (mean, across all concurrent requests)
+  50%     23
+  95%     36
+  99%     43
+ 100%     57 (longest request)
+=== Concurrencia 50: 3000 peticiones ===
+22:07:22
+Concurrency Level:      50
+Time taken for tests:   4.480 seconds
+Complete requests:      3000
+Failed requests:        0
+Requests per second:    669.61 [#/sec] (mean)
+Time per request:       74.671 [ms] (mean)
+Time per request:       1.493 [ms] (mean, across all concurrent requests)
+  50%     60
+  95%     83
+  99%    105
+ 100%    786 (longest request)
+=== Fin de la prueba ===
+22:08:26
+Concurrency Level:      20
+Time taken for tests:   60.000 seconds
+Complete requests:      48699
+Failed requests:        0
+Requests per second:    811.64 [#/sec] (mean)
+Time per request:       24.641 [ms] (mean)
+Time per request:       1.232 [ms] (mean, across all concurrent requests)
+  50%     22
+  95%     36
+  99%     57
+ 100%   1024 (longest request)
