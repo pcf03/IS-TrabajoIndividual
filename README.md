@@ -40,3 +40,15 @@ La web está en https://156.35.165.18/ (el navegador avisa del certificado autof
     sudo journalctl -u servicedesk-api -n 30 --no-pager
     sudo tail -n 20 /var/log/nginx/access.log
     sudo tail -n 20 /var/log/nginx/error.log
+## Accesos
+
+| Servicio | Enlace | Cómo entrar |
+|---|---|---|
+| Aplicación web (Nginx, HTTPS autofirmado) | https://156.35.165.18 | Desde el navegador; aceptar el aviso del certificado |
+| API (a través de Nginx) | https://156.35.165.18/api/incidents | Requiere autenticación |
+| Health check | http://127.0.0.1:8000/health | Solo desde la propia máquina (`curl`) |
+| Métricas de la aplicación | http://127.0.0.1:8000/metrics | Solo desde la propia máquina; las lee Prometheus |
+| Prometheus (alertas) | http://127.0.0.1:9090/classic/alerts | Reenvío del puerto 9090 en VS Code |
+| Prometheus (consultas) | http://127.0.0.1:9090/classic/graph | Reenvío del puerto 9090 en VS Code |
+| Grafana | http://127.0.0.1:3000 | Reenvío del puerto 3000 en VS Code; usuario admin |
+| Alertmanager | http://127.0.0.1:9093 | No tiene web; se consulta con `amtool --alertmanager.url=http://127.0.0.1:9093 alert` |
