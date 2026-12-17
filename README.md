@@ -45,7 +45,7 @@ La web está en https://156.35.165.18/ (el navegador avisa del certificado autof
 | Servicio | Enlace | Cómo entrar |
 |---|---|---|
 | Aplicación web (Nginx, HTTPS autofirmado) | https://156.35.165.18 | Desde el navegador; aceptar el aviso del certificado |
-| API (a través de Nginx) | https://156.35.165.18/api/incidents | Requiere autenticación |
+| API (a través de Nginx) | https://156.35.165.18/api/incidents | No requiere autenticación |
 | Health check | http://127.0.0.1:8000/health | Solo desde la propia máquina (`curl`) |
 | Métricas de la aplicación | http://127.0.0.1:8000/metrics | Solo desde la propia máquina; las lee Prometheus |
 | Prometheus (alertas) | http://127.0.0.1:9090/classic/alerts | Reenvío del puerto 9090 en VS Code |
